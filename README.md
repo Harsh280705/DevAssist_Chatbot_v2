@@ -9,9 +9,6 @@ Programming-only AI assistant with RAG, WebSocket streaming, and Nginx reverse p
 - RAG: sentence-transformers/all-MiniLM-L6-v2 + TurboVec IdMapIndex (in-memory, 4-bit quantized)
 - Proxy: Nginx
 
-## SRS model note
-The SRS references Llama 3 70B / Mixtral 8x7B. Those identifiers are deprecated/enterprise-only on Groq's current tiers, so the default is `openai/gpt-oss-120b`. Override via `GROQ_MODEL` in `.env`.
-
 ## Prerequisites
 - Python 3.11+
 - Node.js 20.19+ or 22.12+
