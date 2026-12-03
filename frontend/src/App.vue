@@ -320,8 +320,8 @@ const prompts = [
 let ws = null
 let reconnectTimer = null
 
-const API_BASE = import.meta.env.VITE_API_BASE || (window.location.port === "5173" ? "http://localhost:8000" : "")
-const WS_URL = import.meta.env.VITE_WS_URL || ((window.location.protocol === "https:" ? "wss:" : "ws:") + "//" + (window.location.port === "5173" ? "localhost:8000" : window.location.host) + "/ws/chat")
+const API_BASE = import.meta.env.VITE_API_BASE || ""
+const WS_URL = import.meta.env.VITE_WS_URL || ((window.location.protocol === "https:" ? "wss:" : "ws:") + "//" + window.location.host + "/ws/chat")
 
 marked.setOptions({
   highlight(code, lang) {

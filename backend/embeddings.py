@@ -10,10 +10,10 @@ class EmbeddingService:
         else:
             self.dimension = self.model.get_sentence_embedding_dimension()
 
-    def encode(self, texts):
+    def encode(self, texts, normalize_embeddings=False):
         if isinstance(texts, str):
             texts = [texts]
         if not texts:
             return []
-        vectors = self.model.encode(texts, convert_to_numpy=True, normalize_embeddings=False)
+        vectors = self.model.encode(texts, convert_to_numpy=True, normalize_embeddings=normalize_embeddings)
         return vectors.astype("float32")

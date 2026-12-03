@@ -173,6 +173,13 @@ class DocumentRegistry:
             ).fetchone()
             return self._public_document(updated)
 
+    def update_path(self, document_id, path):
+        with self._connect() as connection:
+            connection.execute(
+                "UPDATE documents SET path = ? WHERE id = ?",
+                (str(path), document_id),
+            )
+
     def list(self, include_path=False):
         with self._connect() as connection:
             rows = connection.execute(

@@ -2,9 +2,9 @@ $ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
 $backendPython = Join-Path $root 'backend\venv\Scripts\python.exe'
-$viteEntry = Join-Path $root 'frontend\node_modules\vite\bin\vite.js'
 $backendDirectory = Join-Path $root 'backend'
 $frontendDirectory = Join-Path $root 'frontend'
+$viteEntry = Join-Path $frontendDirectory 'node_modules\vite\bin\vite.js'
 $children = New-Object 'System.Collections.Generic.List[object]'
 $state = [hashtable]::Synchronized(@{
     TunnelUrl = $null
